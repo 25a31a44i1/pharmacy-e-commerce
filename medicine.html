@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicines - MediLife Pharmacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+        }
+
+        /* Header */
+        .header {
+            background: rgb(249, 253, 251);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #27ae60;
+        }
+
+        .nav a {
+            margin: 0 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #27ae60;
+        }
+
+        .nav a.active {
+            color: #27ae60;
+            border-bottom: 2px solid #27ae60;
+        }
+
+        .cart-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .cart-btn:hover {
+            background: #219a52;
+        }
+
+        /* Page Banner */
+        .page-banner {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 2rem 5%;
+            background: white;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #27ae60;
+        }
+
+        .search-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #219a52;
+        }
+
+        /* Category Filters */
+        .filters-section {
+            padding: 2rem 5%;
+            background: #f4f7fc;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #2c3e50;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #27ae60;
+            color: white;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 3rem 5%;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .products-count {
+            color: #7f8c8d;
+        }
+
+        .sort-select {
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-badge.prescription {
+            background: #f39c12;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eef2f6; /* soft placeholder */
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .product-price {
+            color: #27ae60;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .add-to-cart {
+            flex: 2;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #219a52;
+        }
+
+        .wishlist-btn {
+            flex: 1;
+            background: #f4f7fc;
+            color: #2c3e50;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .wishlist-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 5px;
+            background: white;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .page-btn:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        .page-btn.active {
+            background: #27ae60;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 5% 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #27ae60;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #27ae60;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: #27ae60;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .products-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">MediLife <span>Pharmacy</span></div>
+        <nav class="nav">
+            <a href="/dashboard/index.html">Dashboard</a>
+            <a href="index.html">Home</a>
+            <a href="medicine.html" class="active">Medicine</a>
+            <a href="healthcare.html">Health Care</a>
+            <a href="about.html">About Us</a>
+        </nav>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (0)</button>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Our Medicines</h1>
+        <p>Quality prescription and OTC medicines at your doorstep</p>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search for medicines..." aria-label="Search medicines">
+            <button class="search-btn">Search</button>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="filters-section">
+        <div class="filters">
+            <button class="filter-btn active">All Medicines</button>
+            <button class="filter-btn">Pain Relief</button>
+            <button class="filter-btn">Antibiotics</button>
+            <button class="filter-btn">Cold & Flu</button>
+            <button class="filter-btn">Allergy</button>
+            <button class="filter-btn">Heart & BP</button>
+            <button class="filter-btn">Diabetes</button>
+            <button class="filter-btn">Vitamins</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-header">
+            <p class="products-count">Showing 24 products</p>
+            <select class="sort-select" aria-label="Sort products">
+                <option>Sort by: Popularity</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+            </select>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 - Prescription -->
+            <div class="product-card">
+                <span class="product-badge prescription">Prescription</span>
+                <img src="https://images.unsplash.com/photo-1550572017-edd951b55104?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Amoxicillin 500mg capsules" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Antibiotics</div>
+                    <h3 class="product-title">Amoxicillin 500mg</h3>
+                    <p class="product-description">Broad-spectrum antibiotic, 10 capsules</p>
+                    <div class="product-price">$24.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 - OTC -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Paracetamol 500mg tablets" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Pain Relief</div>
+                    <h3 class="product-title">Paracetamol 500mg</h3>
+                    <p class="product-description">Fast pain relief, 20 tablets</p>
+                    <div class="product-price">$9.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Ibuprofen 400mg tablets" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Pain Relief</div>
+                    <h3 class="product-title">Ibuprofen 400mg</h3>
+                    <p class="product-description">Anti-inflammatory pain relief, 15 tablets</p>
+                    <div class="product-price">$12.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <span class="product-badge prescription">Prescription</span>
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Lisinopril 10mg tablets" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Blood Pressure</div>
+                    <h3 class="product-title">Lisinopril 10mg</h3>
+                    <p class="product-description">For high blood pressure, 30 tablets</p>
+                    <div class="product-price">$32.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Cetirizine 10mg tablets" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Allergy</div>
+                    <h3 class="product-title">Cetirizine 10mg</h3>
+                    <p class="product-description">24-hour allergy relief, 30 tablets</p>
+                    <div class="product-price">$15.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Cold & Flu relief capsules" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Cold & Flu</div>
+                    <h3 class="product-title">Cold & Flu Relief</h3>
+                    <p class="product-description">Multi-symptom relief, 20 capsules</p>
+                    <div class="product-price">$16.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <span class="product-badge prescription">Prescription</span>
+                <img src="https://images.unsplash.com/photo-1550572017-edd951b55104?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Metformin 500mg tablets" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Diabetes</div>
+                    <h3 class="product-title">Metformin 500mg</h3>
+                    <p class="product-description">For type 2 diabetes, 60 tablets</p>
+                    <div class="product-price">$28.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Omeprazole 20mg capsules" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Digestive Health</div>
+                    <h3 class="product-title">Omeprazole 20mg</h3>
+                    <p class="product-description">Acid reflux relief, 14 capsules</p>
+                    <div class="product-price">$22.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Vitamin D3 1000 IU softgels" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Vitamins</div>
+                    <h3 class="product-title">Vitamin D3 1000 IU</h3>
+                    <p class="product-description">Bone health support, 90 softgels</p>
+                    <div class="product-price">$18.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-card">
+                <span class="product-badge prescription">Prescription</span>
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Atorvastatin 20mg tablets" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Cholesterol</div>
+                    <h3 class="product-title">Atorvastatin 20mg</h3>
+                    <p class="product-description">For high cholesterol, 30 tablets</p>
+                    <div class="product-price">$42.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Artificial Tears eye drops" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">Eye Care</div>
+                    <h3 class="product-title">Artificial Tears</h3>
+                    <p class="product-description">Dry eye relief, 15ml</p>
+                    <div class="product-price">$11.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="product-card">
+                <span class="product-badge">OTC</span>
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Antiseptic cream" class="product-image" loading="lazy">
+                <div class="product-info">
+                    <div class="product-category">First Aid</div>
+                    <h3 class="product-title">Antiseptic Cream</h3>
+                    <p class="product-description">For cuts and wounds, 30g</p>
+                    <div class="product-price">$7.99</div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Add to Cart</button>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn">5</button>
+            <button class="page-btn" aria-label="Next page"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>MediLife Pharmacy is your trusted healthcare partner, providing quality medicines and healthcare products since 2020.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="medicine.html">Medicines</a></li>
+                    <li><a href="healthcare.html">Health Care</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> info@medilife.com</li>
+                    <li><i class="fas fa-map-marker"></i> 123 Health Street, NY</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 MediLife Pharmacy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

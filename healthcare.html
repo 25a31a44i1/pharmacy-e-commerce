@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Care Products - MediLife Pharmacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fc;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #27ae60;
+        }
+
+        .nav a {
+            margin: 0 1.5rem;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #27ae60;
+        }
+
+        .nav a.active {
+            color: #27ae60;
+            border-bottom: 2px solid #27ae60;
+        }
+
+        .cart-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Page Banner */
+        .page-banner {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .page-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Categories Grid */
+        .categories-section {
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.15);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .category-icon i {
+            font-size: 2.5rem;
+            color: #27ae60;
+        }
+
+        .category-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Featured Products */
+        .featured-section {
+            padding: 3rem 5%;
+            background: white;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .featured-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            padding: 1.5rem;
+        }
+
+        .featured-content h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .featured-content p {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .featured-price {
+            color: #27ae60;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .learn-more {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .learn-more:hover {
+            gap: 1rem;
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 3rem 5%;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .products-count {
+            color: #7f8c8d;
+        }
+
+        .sort-select {
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #27ae60;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            color: #27ae60;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #219a52;
+        }
+
+        /* Wellness Tips */
+        .wellness-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .wellness-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .wellness-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .wellness-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .wellness-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .wellness-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .wellness-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .wellness-card p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #27ae60;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #27ae60;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #27ae60;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 1024px) {
+            .categories-grid,
+            .featured-grid,
+            .products-grid,
+            .wellness-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .categories-grid,
+            .featured-grid,
+            .products-grid,
+            .wellness-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .products-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">MediLife <span>Pharmacy</span></div>
+        <nav class="nav">
+            <a href="/dashboard/index.html">Dashboard</a>
+            <a href="index.html">Home</a>
+            <a href="medicine.html">Medicine</a>
+            <a href="healthcare.html" class="active">Health Care</a>
+            <a href="about.html">About Us</a>
+        </nav>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (0)</button>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <h1>Health Care Products</h1>
+        <p>Everything you need for a healthy lifestyle</p>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Vitamins</h3>
+                <p>Essential nutrients for daily health</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-apple-alt"></i>
+                </div>
+                <h3>Supplements</h3>
+                <p>Natural health supplements</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Heart Health</h3>
+                <p>Support cardiovascular wellness</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Brain Health</h3>
+                <p>Memory and focus support</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-bone"></i>
+                </div>
+                <h3>Bone Health</h3>
+                <p>Calcium and joint support</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Eye Health</h3>
+                <p>Vision support supplements</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h3>Respiratory</h3>
+                <p>Lung and breathing support</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3>Skin Care</h3>
+                <p>Healthy skin supplements</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <h2 class="section-title">Featured Health Products</h2>
+        <div class="featured-grid">
+            <div class="featured-card">
+                <img src="https://images.unsplash.com/photo-1577174881658-0f30ed549adc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Multivitamin" class="featured-image">
+                <div class="featured-content">
+                    <h3>Complete Multivitamin</h3>
+                    <p>All-in-one daily nutrition with 20+ essential vitamins and minerals for overall health and wellness.</p>
+                    <div class="featured-price">$34.99</div>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="featured-card">
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Omega 3" class="featured-image">
+                <div class="featured-content">
+                    <h3>Omega-3 Fish Oil</h3>
+                    <p>High potency EPA & DHA for heart and brain health. 1000mg per serving.</p>
+                    <div class="featured-price">$29.99</div>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="featured-card">
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Probiotic" class="featured-image">
+                <div class="featured-content">
+                    <h3>Probiotic 50 Billion</h3>
+                    <p>Advanced gut health support with 10 clinically studied strains for digestive wellness.</p>
+                    <div class="featured-price">$39.99</div>
+                    <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="products-header">
+            <p class="products-count">Showing 32 products</p>
+            <select class="sort-select">
+                <option>Sort by: Popularity</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+            </select>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1577174881658-0f30ed549adc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Vitamin C" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Vitamins</div>
+                    <h3 class="product-title">Vitamin C 1000mg</h3>
+                    <p class="product-description">Immune support with rose hips, 90 tablets</p>
+                    <div class="product-price">$19.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Vitamin D" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Vitamins</div>
+                    <h3 class="product-title">Vitamin D3 5000 IU</h3>
+                    <p class="product-description">Bone and immune health, 120 softgels</p>
+                    <div class="product-price">$16.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Zinc" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Minerals</div>
+                    <h3 class="product-title">Zinc 50mg</h3>
+                    <p class="product-description">Immune support supplement, 100 tablets</p>
+                    <div class="product-price">$12.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Magnesium" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Minerals</div>
+                    <h3 class="product-title">Magnesium Glycinate</h3>
+                    <p class="product-description">Sleep and muscle support, 120 capsules</p>
+                    <div class="product-price">$24.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="B Complex" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Vitamins</div>
+                    <h3 class="product-title">Vitamin B Complex</h3>
+                    <p class="product-description">Energy and metabolism support, 60 capsules</p>
+                    <div class="product-price">$22.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1550572017-edd951b55104?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Calcium" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Bone Health</div>
+                    <h3 class="product-title">Calcium Citrate</h3>
+                    <p class="product-description">With Vitamin D3 for bone health, 180 tablets</p>
+                    <div class="product-price">$28.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Melatonin" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Sleep Support</div>
+                    <h3 class="product-title">Melatonin 5mg</h3>
+                    <p class="product-description">Sleep aid, time release, 60 tablets</p>
+                    <div class="product-price">$14.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1577174881658-0f30ed549adc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Collagen" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Skin Care</div>
+                    <h3 class="product-title">Collagen Peptides</h3>
+                    <p class="product-description">Hair, skin, and nails support, 454g</p>
+                    <div class="product-price">$32.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="CoQ10" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Heart Health</div>
+                    <h3 class="product-title">CoQ10 200mg</h3>
+                    <p class="product-description">Heart health and antioxidant, 60 softgels</p>
+                    <div class="product-price">$36.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Echinacea" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Immune Support</div>
+                    <h3 class="product-title">Echinacea Extract</h3>
+                    <p class="product-description">Immune support, alcohol-free, 60ml</p>
+                    <div class="product-price">$18.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Turmeric" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Joint Health</div>
+                    <h3 class="product-title">Turmeric Curcumin</h3>
+                    <p class="product-description">With black pepper for absorption, 120 capsules</p>
+                    <div class="product-price">$26.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Elderberry" class="product-image">
+                <div class="product-info">
+                    <div class="product-category">Immune Support</div>
+                    <h3 class="product-title">Elderberry Syrup</h3>
+                    <p class="product-description">Immune support, organic, 240ml</p>
+                    <div class="product-price">$21.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wellness Tips -->
+    <section class="wellness-section">
+        <h2>Wellness Tips & Advice</h2>
+        <div class="wellness-grid">
+            <div class="wellness-card">
+                <div class="wellness-icon"><i class="fas fa-apple-alt"></i></div>
+                <h3>Healthy Eating</h3>
+                <p>A balanced diet rich in fruits, vegetables, and whole grains provides essential nutrients for optimal health.</p>
+            </div>
+            <div class="wellness-card">
+                <div class="wellness-icon"><i class="fas fa-dumbbell"></i></div>
+                <h3>Regular Exercise</h3>
+                <p>Aim for at least 30 minutes of moderate exercise daily to maintain physical and mental well-being.</p>
+            </div>
+            <div class="wellness-card">
+                <div class="wellness-icon"><i class="fas fa-bed"></i></div>
+                <h3>Quality Sleep</h3>
+                <p>Get 7-9 hours of quality sleep each night to support immune function and overall health.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>MediLife Pharmacy is your trusted healthcare partner, providing quality medicines and healthcare products since 2020.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="medicine.html">Medicines</a></li>
+                    <li><a href="healthcare.html">Health Care</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fas fa-envelope"></i> info@medilife.com</li>
+                    <li><i class="fas fa-map-marker"></i> 123 Health Street, NY</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 MediLife Pharmacy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
